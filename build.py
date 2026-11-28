@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.aandzclinic.com'
 NAME = 'A&Z Healthcare Centre'
 WA = 'https://wa.me/917208433163?text=Assalamualaikum%2C%20I%20would%20like%20to%20book%20a%20visit%20at%20A%26Z%20Healthcare%20Centre.'
-LASTMOD = '2026-11-24'
+LASTMOD = '2026-11-28'
 e = html.escape
 
 home = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
