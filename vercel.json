@@ -39,6 +39,10 @@
       "destination": "/pages/products.html"
     },
     {
+      "source": "/book",
+      "destination": "/pages/book.html"
+    },
+    {
       "source": "/blog/:slug",
       "destination": "/blog/:slug.html"
     }

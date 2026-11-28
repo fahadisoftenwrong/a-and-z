@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://www.aandzclinic.com'
 NAME = 'A&Z Healthcare Centre'
 WA = 'https://wa.me/917208433163?text=Assalamualaikum%2C%20I%20would%20like%20to%20book%20a%20visit%20at%20A%26Z%20Healthcare%20Centre.'
-LASTMOD = '2026-11-28'
+LASTMOD = '2026-11-29'
 e = html.escape
 
 home = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -478,8 +478,34 @@ nf = page('Page not found | ' + NAME, 'This page could not be found.', '/404', b
 nf = nf.replace(f'<link rel="canonical" href="{SITE}/404">\n', '<meta name="robots" content="noindex">\n')
 write('404.html', nf)
 
+# ---------- direct booking page (link for Instagram bio) ----------
+book_form = re.search(r'<form id="bookForm".*?</form>', home, re.S).group(0)
+book_js = re.search(r"document\.getElementById\('bookForm'\)\.addEventListener\('submit'.*?\n\}\);", home, re.S).group(0)
+wa_number = re.search(r'var WHATSAPP_NUMBER = "(\d+)";', home).group(1)
+# Here the button goes straight to WhatsApp; the link stays as a fallback.
+assert book_js.endswith('\n});')
+book_js = book_js[:-4] + '\n  window.location.href = url;\n});'
+BOOK_CSS = '<style>.book-page{padding:22px 0 48px}.book-page .wrap{max-width:640px}.book-page h1{font-size:clamp(26px,7vw,36px);margin:4px 0 8px}.book-page .lead{margin-bottom:18px}.book-page .info{margin-top:18px;font-size:14px;color:var(--muted);text-align:center}</style>'
+book_body = f'''{BOOK_CSS}
+<main><section class="book book-page">
+  <div class="wrap">
+    <div class="eyebrow">Appointments</div>
+    <h1>Book your consultation</h1>
+    <p class="lead">Fill in your details and send your request on WhatsApp. We will confirm a time with you.</p>
+    {book_form}
+    <p class="info">19-C, Grace Plaza Shopping Centre, opp. Sabri Masjid, Jogeshwari West, Mumbai 400102<br>Clinic: Monday to Saturday, 7 PM to 10 PM. Online: 10 AM to 10 PM, by appointment.</p>
+  </div>
+</section></main>
+<script>
+var WHATSAPP_NUMBER = "{wa_number}";
+{book_js}
+</script>'''
+write('pages/book.html', page('Book an Appointment | ' + NAME + ', Jogeshwari West',
+      'Book a visit or online consultation with Dr. Hafsa Patel at A&Z Healthcare Centre, Jogeshwari West, Mumbai. Send your request on WhatsApp.',
+      '/book', book_body, [ORG]))
+
 # ---------- sitemap + Vercel routes ----------
-urls = ['/'] + ['/' + t['slug'] for t in TREATMENTS] + ['/products', '/blog'] + ['/blog/' + p['slug'] for p in POSTS]
+urls = ['/'] + ['/' + t['slug'] for t in TREATMENTS] + ['/products', '/book', '/blog'] + ['/blog/' + p['slug'] for p in POSTS]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>\n' for u in urls) + '</urlset>\n')
 vercel = {"trailingSlash": False,
@@ -489,6 +515,7 @@ vercel = {"trailingSlash": False,
           "rewrites":
           [{"source": "/" + t['slug'], "destination": f"/pages/{t['slug']}.html"} for t in TREATMENTS] +
           [{"source": "/products", "destination": "/pages/products.html"}] +
+          [{"source": "/book", "destination": "/pages/book.html"}] +
           [{"source": "/blog/:slug", "destination": "/blog/:slug.html"}]}
 write('vercel.json', json.dumps(vercel, indent=2) + '\n')
 
