@@ -20,6 +20,7 @@ SITE = 'https://www.aandzclinic.com'
 NAME = 'A&Z Healthcare Centre'
 WA = 'https://wa.me/917208433163?text=Assalamualaikum%2C%20I%20would%20like%20to%20book%20a%20visit%20at%20A%26Z%20Healthcare%20Centre.'
 LASTMOD = '2026-11-29'
+LASTMOD_BY = {'/hijama-jogeshwari': '2026-12-18'}  # pages edited after LASTMOD
 e = html.escape
 
 home = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -90,6 +91,8 @@ def blocks(body):
             out.append(f'<h2>{e(val)}</h2>')
         elif kind == 'ul':
             out.append('<ul>' + ''.join(f'<li>{e(i)}</li>' for i in val) + '</ul>')
+        elif kind == 'a':  # ("a", ("Label", "/url"))
+            out.append(f'<p><a href="{e(val[1])}">{e(val[0])}</a></p>')
         elif kind == 'links':  # ("links", [("Label", "/url"), ...])
             out.append('<p class="related"><b>Related:</b> ' +
                        ' · '.join(f'<a href="{e(u)}">{e(t)}</a>' for t, u in val) + '</p>')
@@ -230,7 +233,7 @@ for t in TREATMENTS:
     graph = [
         {"@type": "MedicalWebPage", "name": t['seo_title'], "url": SITE + path, "description": t['description'],
          "inLanguage": "en-IN", "about": {"@type": "MedicalTherapy", "name": t['therapy']},
-         "publisher": ORG, "lastReviewed": LASTMOD},
+         "publisher": ORG, "lastReviewed": LASTMOD_BY.get(path, LASTMOD)},
         {"@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t['faq']]},
         crumbs_ld([("Home", "/"), ("Treatments", "/#services"), (t['nav'], path)]),
@@ -507,7 +510,7 @@ write('pages/book.html', page('Book an Appointment | ' + NAME + ', Jogeshwari We
 # ---------- sitemap + Vercel routes ----------
 urls = ['/'] + ['/' + t['slug'] for t in TREATMENTS] + ['/products', '/book', '/blog'] + ['/blog/' + p['slug'] for p in POSTS]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n  </url>\n' for u in urls) + '</urlset>\n')
+      ''.join(f'  <url>\n    <loc>{SITE}{u}</loc>\n    <lastmod>{LASTMOD_BY.get(u, LASTMOD)}</lastmod>\n  </url>\n' for u in urls) + '</urlset>\n')
 vercel = {"trailingSlash": False,
           # Send the old Vercel address to the real domain so Google sees one site
           "redirects": [{"source": "/:path*", "has": [{"type": "host", "value": "a-and-z.vercel.app"}],

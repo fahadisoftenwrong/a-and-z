@@ -20,7 +20,7 @@ TREATMENTS = [
         "body": [
             ("h2", "Looking for hijama near you in Jogeshwari West?"),
             ("p", "A&Z Healthcare Centre is at 19-C, Grace Plaza Shopping Centre, opposite Sabri Masjid, Momin Nagar, Jogeshwari West, Mumbai 400102. If you live in Oshiwara, Andheri West or Goregaon, the clinic is close by in Jogeshwari West. Hijama is offered Monday to Saturday, 7 PM to 10 PM, by appointment on WhatsApp or phone at +91 72084 33163."),
-            ("links", [("Get directions to the clinic on Google Maps", "https://www.google.com/maps/search/?api=1&query=A%26Z+Healthcare+Centre%2C+19-C+Grace+Plaza+Shopping+Centre%2C+Jogeshwari+West%2C+Mumbai+400102")]),
+            ("a", ("Get directions to the clinic on Google Maps", "https://www.google.com/maps/search/?api=1&query=A%26Z+Healthcare+Centre%2C+19-C+Grace+Plaza+Shopping+Centre%2C+Jogeshwari+West%2C+Mumbai+400102")),
             ("h2", "What is hijama?"),
             ("p", "Hijama, also called cupping therapy, is a traditional therapy in which cups are placed on chosen points of the body to create gentle suction. In Unani medicine it belongs to Ilaj bil Tadbeer, or regimenal therapy: treatments that work through the body rather than through medicines alone. It has been practised for centuries and is still widely used across India and the Middle East."),
             ("p", "There are two common forms. In dry cupping, the cups create suction on the skin without any cuts. In wet cupping, the physician makes small, superficial scratches on the skin before or during cupping. Which form, if any, is suitable for you is decided by the doctor after assessment."),
