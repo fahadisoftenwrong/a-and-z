@@ -20,7 +20,7 @@ SITE = 'https://www.aandzclinic.com'
 NAME = 'A&Z Healthcare Centre'
 WA = 'https://wa.me/917208433163?text=Assalamualaikum%2C%20I%20would%20like%20to%20book%20a%20visit%20at%20A%26Z%20Healthcare%20Centre.'
 LASTMOD = '2026-11-29'
-LASTMOD_BY = {'/hijama-jogeshwari': '2026-12-18'}  # pages edited after LASTMOD
+LASTMOD_BY = {'/hijama-jogeshwari': '2026-12-18', '/hijama-for-women-mumbai': '2026-12-18', '/leech-therapy-mumbai': '2026-12-18'}  # pages edited after LASTMOD
 e = html.escape
 
 home = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
