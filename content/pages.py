@@ -276,11 +276,13 @@ POSTS = [
         "slug": "understanding-your-mizaj",
         "tag": "Unani basics",
         "title": "What is your mizaj? Understanding temperament in Unani",
+        "seo_title": "Mizaj Meaning: The 4 Temperaments in Unani | A&Z Healthcare Centre",
+        "description": "Meaning of mizaj (temperament) in Unani medicine: the four types, Damwi, Balghami, Safrawi and Sawdawi, and why they matter for your health.",
         "date": "November 2026",
         "excerpt": "Why two people with the same complaint may be given different advice.",
         "body": [
             ("p", "If you have visited a Unani physician, you may have been asked questions that seem unrelated to your complaint: Do you feel the cold easily? How is your appetite? Do you sleep deeply or lightly? These questions help the physician understand your mizaj, or temperament, one of the central ideas in Unani medicine."),
-            ("h2", "What mizaj means"),
+            ("h2", "Mizaj meaning in Unani medicine"),
             ("p", "In Unani medicine, every person is understood to have a mizaj: a natural balance of four qualities, hot, cold, moist and dry. This balance is traditionally linked to the four humors, or akhlat: Dam (blood), Balgham (phlegm), Safra (yellow bile) and Sauda (black bile)."),
             ("p", "Your mizaj is not good or bad. It simply describes your natural tendencies, the way a fingerprint is unique to you."),
             ("h2", "The four temperaments"),
@@ -300,6 +302,11 @@ POSTS = [
             ("p", "Our website has a free 2-minute mizaj check with ten simple questions about your body, habits and nature. It is a self-assessment for general interest, not a diagnosis. The Central Council for Research in Unani Medicine (CCRUM) also offers an official online quiz."),
             ("h2", "Get a personal assessment"),
             ("p", "A proper assessment of your mizaj is part of a consultation with Dr. Hafsa Patel. If you would like to understand your temperament and what it means for your diet and health, book a visit at the clinic in Jogeshwari West or consult online."),
+            ("links", [("Online Unani consultation", "/online-unani-consultation"), ("Eating for balance: Unani food principles", "/blog/eating-for-balance"), ("Unani care for skin concerns", "/unani-skin-treatment")]),
+        ],
+        "faq": [
+            ("What is the meaning of mizaj?", "Mizaj means temperament. In Unani medicine it is a person's natural balance of four qualities: hot, cold, moist and dry."),
+            ("What are the four mizaj types?", "Damwi (hot and moist), Balghami (cold and moist), Safrawi (hot and dry) and Sawdawi (cold and dry). Most people are a mix."),
         ],
     },
     {
@@ -335,7 +342,7 @@ POSTS = [
             ("p", "If you feel dizzy, notice bleeding that does not stop, or are worried about anything, contact the clinic."),
             ("h2", "Book your first session"),
             ("p", "At A&Z Healthcare Centre, hijama is available for both male and female patients, with privacy arrangements for women. Clinic hours are Monday to Saturday, 7 PM to 10 PM, in Jogeshwari West. Book on WhatsApp and the clinic will confirm a time."),
-            ("links", [("Hijama (cupping) in Jogeshwari West", "/hijama-jogeshwari"), ("Hijama Sunnah dates and Ramadan", "/blog/hijama-sunnah-dates-ramadan")]),
+            ("links", [("Hijama for ladies, with a female doctor", "/hijama-for-women-mumbai"), ("Hijama (cupping) in Jogeshwari West", "/hijama-jogeshwari"), ("Hijama Sunnah dates and Ramadan", "/blog/hijama-sunnah-dates-ramadan")]),
         ],
     },
     {
@@ -360,6 +367,7 @@ POSTS = [
             ("p", "Food is only one part of balance. Unani medicine describes six essential factors of health, which include fresh air, food and drink, movement and rest, sleep and wakefulness, emotional calm, and the body's natural elimination. A well-chosen meal will not make up for chronic lack of sleep or constant stress."),
             ("h2", "Personal advice"),
             ("p", "Because every person's mizaj is different, the ideal foods for you may not suit someone else. This article is general information and not personal medical advice. For diet guidance matched to your temperament and health, book a consultation with Dr. Hafsa Patel at the clinic in Jogeshwari West or online."),
+            ("links", [("What is your mizaj?", "/blog/understanding-your-mizaj"), ("Unani care for acidity and gas", "/blog/unani-treatment-acidity-gas"), ("Online Unani consultation", "/online-unani-consultation")]),
         ],
     },
     # ---- Keyword-focused articles (Nov 2026) ----
@@ -403,7 +411,7 @@ POSTS = [
             ("p", "Hijama at A&Z Healthcare Centre is available for female patients, with proper privacy arrangements. A male doctor is available on prior appointment for male patients. Women who are pregnant, or think they might be, should tell the doctor before any session."),
             ("h2", "Who should check with the doctor first"),
             ("p", "Whatever the date, hijama is only given after a consultation. Please tell the doctor if you take blood thinners, have a bleeding disorder, severe anaemia, diabetes or a heart condition, or have recently had surgery. You can read more on our page about hijama (cupping) therapy in Jogeshwari West."),
-            ("links", [("Hijama (cupping) in Jogeshwari West", "/hijama-jogeshwari"), ("Your first hijama session", "/blog/hijama-first-session")]),
+            ("links", [("Hijama (cupping) in Jogeshwari West", "/hijama-jogeshwari"), ("Your first hijama session", "/blog/hijama-first-session"), ("Hijama for ladies, with a female doctor", "/hijama-for-women-mumbai")]),
             ("h2", "Book hijama on a Sunnah date"),
             ("p", "To book hijama on this month's Sunnah dates, message A&Z Healthcare Centre on WhatsApp. The clinic is at Grace Plaza Shopping Centre, opposite Sabri Masjid, Jogeshwari West, Mumbai, open Monday to Saturday, 7 PM to 10 PM."),
         ],
