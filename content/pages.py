@@ -315,6 +315,7 @@ POSTS = [
         "title": "Hijama (cupping): what to expect at your first session",
         "date": "November 2026",
         "excerpt": "A calm walk-through of suitability, the session itself and aftercare.",
+        "description": "What to expect at your first hijama (cupping) session: suitability check, the session and aftercare. Unani clinic in Jogeshwari West, Mumbai.",
         "body": [
             ("p", "Hijama, or cupping therapy, is one of the most requested therapies in Unani medicine. If you have never had it before, it is natural to wonder what happens and whether it is right for you. Here is a calm walk-through of your first session at A&Z Healthcare Centre."),
             ("h2", "Step 1: the consultation"),
@@ -351,6 +352,7 @@ POSTS = [
         "title": "Eating for balance: simple Unani food principles",
         "date": "November 2026",
         "excerpt": "In Unani, food is the first medicine. Here are a few everyday habits.",
+        "description": "In Unani, food is the first medicine. Simple everyday eating habits for balance, from a Unani clinic in Jogeshwari West, Mumbai.",
         "body": [
             ("p", "In Unani care, ghiza (food) is considered the first and gentlest form of treatment. Ilaj bil Ghiza, or dietotherapy, is one of the four modes of Unani treatment, and many of its principles are practical and easy to follow in everyday life."),
             ("h2", "1. Eat when you are genuinely hungry"),
